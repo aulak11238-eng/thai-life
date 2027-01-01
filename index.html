@@ -1258,6 +1258,344 @@ body.building-open #prayers{opacity:0;visibility:hidden;pointer-events:none}
 }
 .queue-chip{align-self:flex-end;min-height:44px;padding:6px 14px;border-radius:999px;background:linear-gradient(180deg,#5a3a1e,#402812);color:var(--gold2);border:1px solid rgba(217,164,65,.55);font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(34,18,6,.35)}
 #prayers{gap:6px}
+
+/* ============================================================
+   UI ตามภาพที่ผู้ใช้อนุมัติ 2027-01-01
+   เมืองโล่งเต็มจอ แถบบนสามกลุ่ม การ์ดเป้าใบเดียว ปุ่มล่าง 6 ปุ่ม
+   ============================================================ */
+:root{--glass:rgba(43,26,13,.88);--glass2:rgba(31,18,8,.92);--gold-line:rgba(217,164,65,.72)}
+#ui{pointer-events:none}
+#ui button,#ui .sheet,#ui .prayer-card,#ui .side-panel,#ui #toolbar,#ui .goal-card,#ui #menu-panel,#ui #view-controls,#ui #btn-show-ui,#ui #hint{pointer-events:auto}
+.plate,#toolbar,.side-panel,.sheet,#menu-panel{
+  background:linear-gradient(180deg,rgba(74,47,26,.90),rgba(38,22,10,.93));
+  -webkit-backdrop-filter:blur(7px) saturate(1.15);backdrop-filter:blur(7px) saturate(1.15);
+  border:1.5px solid var(--gold-line);border-radius:13px;color:var(--cream);
+  box-shadow:inset 0 1px 0 rgba(255,233,184,.28),inset 0 0 0 1px rgba(34,18,6,.55),0 12px 30px rgba(20,10,2,.42)}
+.plate::before,.side-panel::before,.sheet::before,.goal-card::before,.prayer-card::before{display:none}
+
+/* แถบบนเดียวบางสามกลุ่ม */
+#topbar{top:calc(8px + var(--safe-t));left:calc(8px + var(--safe-l));right:calc(8px + var(--safe-r));
+  display:grid;grid-template-columns:auto minmax(190px,330px) auto;justify-content:space-between;align-items:stretch;gap:10px;z-index:12}
+.top-left,.top-right{display:flex;align-items:center;gap:14px;padding:6px 14px;min-height:54px}
+.top-stats{display:flex;align-items:center;gap:16px;border:0;padding:0}
+.tstat{display:flex;align-items:center;gap:7px}
+.tstat .v{font-size:18px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat-ic{width:23px;height:23px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.stat-ic.people{color:#ffd9a8}.stat-ic.happy{color:#ffcf4d}.stat-ic.clock{color:#ffe9b8}
+.stat-ic.faith{color:#ff9ec7}.stat-ic.coin{color:#f0c46a}
+.top-center{display:flex;align-items:center;gap:10px;padding:5px 14px;min-height:54px;text-align:left;cursor:pointer;color:var(--cream)}
+.era-pin{color:#f0c46a;display:grid;place-items:center}.era-pin svg{width:20px;height:20px}
+.era-temple{color:#f0c46a;display:grid;place-items:center}.era-temple svg{width:30px;height:30px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.era-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.era-line{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+#hud-city{font-size:19px;font-weight:900;line-height:1.05}
+#hud-day{font-size:13px;color:var(--cream2);font-weight:800}
+.top-center .meter{height:8px;margin:2px 0 0;background:rgba(0,0,0,.45)}
+.top-center .meter i{background:linear-gradient(90deg,#d9a441,#ffe9a8)}
+#hud-city-next{font-size:11.5px;color:var(--cream2);font-weight:800;text-align:center;line-height:1.1}
+.faith-box{display:flex;align-items:center;gap:7px;min-width:0;position:relative;padding-bottom:5px}
+.faith-num{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.faith-num small{font-size:12px;color:var(--cream2);font-weight:800}
+.faith-box .meter{position:absolute;left:30px;right:0;bottom:0;height:5px;margin:0;background:rgba(0,0,0,.45)}
+.faith-box .meter i{background:linear-gradient(90deg,#ff9ec7,#ffe9a8)}
+.segmented{display:flex;gap:6px;background:transparent;border:0;padding:0}
+.segmented .dbtn{min-width:46px;min-height:46px;padding:4px 8px;border-radius:10px;
+  border:1.5px solid var(--gold-line);background:rgba(20,10,3,.55);color:#ffe9b8;
+  display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,233,184,.25),0 4px 10px rgba(0,0,0,.3)}
+.segmented .dbtn svg{width:21px;height:21px}
+.segmented .dbtn .speed-num{font-size:16px;font-weight:900}
+.segmented .dbtn.active{background:linear-gradient(180deg,#ffe9a8,#d9a441);color:#3a2108}
+
+/* ปุ่มล่าง 6 ปุ่มหลัก */
+#toolbar{position:absolute;left:50%;transform:translateX(-50%);right:auto;top:auto;
+  bottom:calc(8px + var(--safe-b));width:min(740px,calc(100vw - 16px - var(--safe-l) - var(--safe-r)));
+  display:grid;grid-template-columns:repeat(6,1fr);gap:7px;padding:8px;overflow:visible;max-height:none;z-index:12;
+  border-radius:16px 16px 12px 12px}
+#toolbar .tool{width:auto;min-width:44px;min-height:68px;flex:none;padding:6px 3px 5px;border-radius:12px;
+  border:1.5px solid rgba(217,164,65,.38);background:linear-gradient(180deg,rgba(93,58,30,.72),rgba(45,27,13,.82));
+  color:#fff3d6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:14px;font-weight:900;line-height:1.1;box-shadow:inset 0 1px 0 rgba(255,233,184,.22),0 5px 12px rgba(0,0,0,.28);
+  transition:transform .08s ease,box-shadow .15s ease,background .15s ease}
+#toolbar .tool:hover{background:linear-gradient(180deg,rgba(122,76,38,.85),rgba(58,34,16,.9))}
+#toolbar .tool:active{transform:translateY(2px)}
+#toolbar .tool.active{background:linear-gradient(180deg,rgba(255,213,110,.34),rgba(122,76,20,.55));
+  border-color:#ffd166;color:#ffe9a8;
+  box-shadow:0 0 0 1.5px rgba(255,209,102,.75),0 0 22px rgba(255,190,60,.55),inset 0 0 18px rgba(255,190,60,.28)}
+.tool-ic{width:42px;height:36px;display:grid;place-items:center;border-radius:11px;
+  background:radial-gradient(circle at 35% 25%,rgba(255,233,184,.35),rgba(0,0,0,.18) 68%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -7px 12px rgba(0,0,0,.28),0 4px 8px rgba(0,0,0,.32)}
+.tool-ic svg{width:29px;height:29px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.ic-power{color:#ff9ec7;background:radial-gradient(circle at 50% 35%,rgba(255,158,199,.55),rgba(80,20,60,.35) 72%)}
+.ic-build{color:#ffd9a8}.ic-people{color:#ffe0bd}.ic-region{color:#ffe9a8}.ic-story{color:#fff3d6}.ic-menu{color:#ffe9a8}
+.tool .badge{top:4px;right:5px}
+
+/* เมนูรวมฟีเจอร์เดิม */
+#menu-panel{position:absolute;left:50%;transform:translateX(-50%);right:auto;top:auto;
+  bottom:calc(var(--toolbar-h,84px) + 18px + var(--safe-b));width:min(540px,calc(100vw - 16px - var(--safe-l) - var(--safe-r)));
+  max-height:min(62dvh,calc(100dvh - var(--hud-top,72px) - var(--toolbar-h,84px) - 34px));
+  overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:12px;z-index:13;pointer-events:auto}
+#menu-panel[hidden]{display:none}
+#menu-panel.open{animation:menu-in .2s cubic-bezier(.2,.8,.25,1)}
+@keyframes menu-in{from{transform:translate(-50%,14px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.menu-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.menu-head h2{flex:1;margin:0;font-size:19px;color:#ffe9a8}
+.menu-resources{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+.menu-resources .res-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:99px;
+  background:rgba(255,243,214,.12);border:1px solid rgba(217,164,65,.45);font-size:13px;font-weight:800;color:var(--cream)}
+.menu-resources .res-chip svg{width:16px;height:16px;color:#f0c46a}
+.menu-resources .res-chip b{color:#ffe9a8;font-variant-numeric:tabular-nums}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.menu-grid .tool{width:auto;min-height:70px;padding:7px 3px 6px;border-radius:12px;
+  border:1.5px solid rgba(217,164,65,.38);background:linear-gradient(180deg,rgba(93,58,30,.72),rgba(45,27,13,.82));
+  color:#fff3d6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:13.5px;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,233,184,.22),0 5px 12px rgba(0,0,0,.28)}
+.menu-grid .tool.active{border-color:#ffd166;color:#ffe9a8;box-shadow:0 0 18px rgba(255,190,60,.45)}
+.menu-grid .tool:disabled{opacity:.45}
+.menu-grid .tool-ic{width:38px;height:33px}.menu-grid .tool-ic svg{width:26px;height:26px;color:#ffe0bd}
+
+/* ปุ่มกลมขวาล่าง + เปิด UI กลับ */
+#view-controls{position:absolute;right:calc(12px + var(--safe-r));
+  bottom:calc(var(--toolbar-h,84px) + 22px + var(--safe-b));display:flex;flex-direction:column;gap:9px;z-index:12}
+.view-btn,#btn-show-ui{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  border:1.5px solid var(--gold-line);color:#ffe9a8;cursor:pointer;
+  background:radial-gradient(circle at 35% 28%,rgba(122,76,38,.95),rgba(38,22,10,.96) 72%);
+  box-shadow:inset 0 1px 0 rgba(255,233,184,.35),0 8px 18px rgba(0,0,0,.42)}
+.view-btn svg,#btn-show-ui svg{width:27px;height:27px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.view-btn:active,#btn-show-ui:active{transform:translateY(2px)}
+#btn-show-ui{position:fixed;right:calc(12px + var(--safe-r));bottom:calc(12px + var(--safe-b));z-index:45;width:48px;height:48px}
+#btn-show-ui[hidden]{display:none}
+body.ui-hidden #topbar,body.ui-hidden #toolbar,body.ui-hidden #prayers,body.ui-hidden #view-controls,
+body.ui-hidden #menu-panel,body.ui-hidden .side-panel,body.ui-hidden .sheet,body.ui-hidden #hint,
+body.ui-hidden #building-card,body.ui-hidden #spot-card,body.ui-hidden #place-bar{
+  visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+
+/* การ์ดเป้าหมายต่อไปใบเดียวด้านขวา */
+#prayers{position:absolute;top:calc(var(--hud-top,72px) + 10px + var(--safe-t));bottom:auto;
+  right:calc(10px + var(--safe-r));width:min(258px,calc(100vw - 20px));max-height:calc(100dvh - var(--hud-top,72px) - var(--toolbar-h,84px) - 42px);
+  overflow-y:auto;overflow-x:hidden;gap:7px;z-index:11;scrollbar-width:none}
+#prayers::-webkit-scrollbar{display:none}
+.goal-card{position:relative;padding:10px 12px 12px;border-radius:15px;text-align:center;overflow:hidden}
+.goal-head{display:flex;align-items:center;justify-content:center;min-height:44px;margin:-4px -4px 0}
+.goal-kicker{font-size:14px;font-weight:900;color:#ffe9a8;letter-spacing:.02em;
+  background:rgba(20,10,3,.45);border:1px solid rgba(217,164,65,.5);border-radius:99px;padding:4px 14px}
+#goal-minimize{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(217,164,65,.55);background:rgba(20,10,3,.5);color:#ffe9a8;font-size:24px;font-weight:900;line-height:1}
+.goal-art{position:relative;height:74px;display:grid;place-items:center;margin:2px 0 4px}
+.goal-art svg{width:66px;height:66px;color:#ffb36b;filter:drop-shadow(0 7px 7px rgba(0,0,0,.55))}
+.goal-art-glow{position:absolute;left:50%;bottom:4px;width:96px;height:18px;transform:translateX(-50%);
+  border-radius:50%;background:radial-gradient(ellipse,rgba(255,190,60,.5),transparent 70%)}
+.goal-text{display:block;font-size:17px;line-height:1.35;color:#fff3d6;font-weight:900}
+.goal-progress{font-size:12.5px;color:var(--cream2);font-weight:800;margin-top:2px}
+.goal-rewards{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}
+.goal-rewards>span{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;
+  border-radius:10px;background:rgba(20,10,3,.42);border:1px solid rgba(217,164,65,.4);padding:5px 4px}
+.goal-rewards svg{width:22px;height:22px;color:#ff9ec7}
+.goal-rewards>span:last-child svg{color:#f0c46a}
+.goal-rewards small{font-size:11.5px;color:var(--cream2);font-weight:800}
+.goal-rewards b{font-size:15px;color:#ffe9a8;font-variant-numeric:tabular-nums}
+#goal-go{width:100%;min-height:50px;border-radius:11px;border:1.5px solid #8a5a1d;
+  background:linear-gradient(180deg,#ffe9a8,#e8b34b 55%,#c98a2b);color:#3a2108;
+  font-size:18px;font-weight:900;box-shadow:inset 0 1px 0 #fff8dc,0 6px 14px rgba(0,0,0,.38)}
+#goal-go:active{transform:translateY(2px)}
+.goal-card .next-step{display:block;width:100%;min-height:44px;margin-top:8px;padding:7px 9px;border-radius:10px;
+  border:1px solid rgba(217,164,65,.45);background:rgba(217,164,65,.16);color:#ffe9a8;
+  font-size:12.5px;font-weight:800;line-height:1.4;text-align:left;cursor:pointer}
+.goal-chip{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 16px;border-radius:99px;
+  color:#ffe9a8;font-size:14px;font-weight:900;align-self:flex-end}
+.goal-chip svg{width:21px;height:21px}
+.queue-chip{align-self:stretch;min-height:46px;border-radius:99px;font-size:13px}
+body.panel-open .goal-card,body.placing .goal-card{display:block}
+body.panel-open #prayers{opacity:.96}
+
+/* แผงต่าง ๆ เป็นแผ่นล่างเหนือปุ่มหลัก ไม่กินเมืองด้านซ้าย */
+.side-panel,.sheet{left:50%;right:auto;transform:translateX(-50%);top:auto;
+  bottom:calc(var(--toolbar-h,84px) + 18px + var(--safe-b));
+  width:min(580px,calc(100vw - 16px - var(--safe-l) - var(--safe-r)));
+  max-height:min(64dvh,calc(100dvh - var(--hud-top,72px) - var(--toolbar-h,84px) - 36px));z-index:13}
+.side-panel.open,.sheet.open{animation:panel-up-approved .22s cubic-bezier(.2,.8,.25,1)}
+@keyframes panel-up-approved{from{transform:translate(-50%,18px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+#hint{left:calc(10px + var(--safe-l));bottom:calc(var(--toolbar-h,84px) + 18px + var(--safe-b));max-width:min(420px,calc(100vw - 330px))}
+#place-bar{bottom:calc(var(--toolbar-h,84px) + 18px + var(--safe-b));z-index:15}
+body.panel-open #place-bar{bottom:auto;top:calc(var(--hud-top,72px) + 8px + var(--safe-t))}
+#building-card,#spot-card{bottom:calc(var(--toolbar-h,84px) + 18px + var(--safe-b));z-index:16}
+#tutorial{left:calc(10px + var(--safe-l));right:auto;bottom:calc(var(--toolbar-h,84px) + 18px + var(--safe-b));z-index:17}
+body.panel-open #tutorial{left:calc(10px + var(--safe-l))}
+#move-pad{right:calc(76px + var(--safe-r));bottom:calc(var(--toolbar-h,84px) + 18px + var(--safe-b));z-index:16}
+#toast{top:calc(var(--hud-top,72px) + 8px + var(--safe-t));z-index:20}
+#announce{top:calc(var(--hud-top,72px) + 14px + var(--safe-t))}
+
+/* มือถือ 390px: แถบบนยังสามกลุ่มในแถวเดียว การ์ดเป้าแคบลง เมืองยังโล่ง */
+@media (max-width:760px){
+  #topbar{top:calc(6px + var(--safe-t));left:calc(6px + var(--safe-l));right:calc(6px + var(--safe-r));
+    grid-template-columns:auto minmax(104px,1fr) auto;gap:5px}
+  .top-left,.top-right{min-height:52px;padding:5px 8px;gap:8px;border-radius:11px}
+  .top-stats{gap:9px}
+  .tstat{gap:4px}.tstat .v{font-size:14.5px}.stat-ic{width:19px;height:19px}
+  .top-center{min-height:52px;padding:4px 7px;gap:5px;border-radius:11px;margin:0}
+  .era-pin{display:none}.era-temple svg{width:23px;height:23px}
+  #hud-city{font-size:15.5px}#hud-day{font-size:11px}
+  .era-line{gap:6px}
+  #hud-city-next{font-size:10.5px}
+  .faith-box{gap:4px;padding-bottom:5px}
+  .faith-num{font-size:13.5px}.faith-num small{font-size:10.5px}
+  .faith-box .meter{left:23px}
+  .segmented{gap:4px;position:static}
+  .segmented .dbtn{min-width:44px;min-height:44px;padding:3px 5px}
+  .segmented .dbtn .speed-num{font-size:14px}
+  #toolbar{width:calc(100vw - 12px - var(--safe-l) - var(--safe-r));gap:4px;padding:6px;
+    bottom:calc(6px + var(--safe-b));border-radius:15px 15px 11px 11px}
+  #toolbar .tool{min-height:62px;font-size:12.5px;padding:5px 1px 4px;border-radius:10px}
+  .tool-ic{width:36px;height:31px;border-radius:9px}.tool-ic svg{width:25px;height:25px}
+  #prayers{top:calc(var(--hud-top,64px) + 8px + var(--safe-t));right:calc(7px + var(--safe-r));
+    width:min(184px,calc(100vw - 86px));max-height:calc(100dvh - var(--hud-top,64px) - var(--toolbar-h,74px) - 34px)}
+  .goal-card{padding:8px 9px 10px;border-radius:13px}
+  .goal-head{min-height:44px}
+  .goal-kicker{font-size:12px;padding:3px 9px}
+  #goal-minimize{width:44px;height:44px;top:3px;right:3px;font-size:21px}
+  .goal-art{height:54px}.goal-art svg{width:48px;height:48px}
+  .goal-text{font-size:14.5px}
+  .goal-rewards{gap:5px;margin:7px 0}
+  .goal-rewards>span{min-height:44px;gap:3px;padding:4px 2px}
+  .goal-rewards svg{width:18px;height:18px}
+  .goal-rewards small{font-size:10.5px}.goal-rewards b{font-size:13px}
+  #goal-go{min-height:48px;font-size:16px}
+  .goal-card .next-step{font-size:11.5px}
+  #view-controls{right:calc(8px + var(--safe-r));bottom:calc(var(--toolbar-h,74px) + 16px + var(--safe-b));gap:8px}
+  .view-btn{width:48px;height:48px}
+  #menu-panel{bottom:calc(var(--toolbar-h,74px) + 14px + var(--safe-b));padding:11px;
+    max-height:min(66dvh,calc(100dvh - var(--hud-top,64px) - var(--toolbar-h,74px) - 30px))}
+  .menu-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .menu-grid .tool{min-height:66px;font-size:12px}
+  .side-panel,.sheet{bottom:calc(var(--toolbar-h,74px) + 14px + var(--safe-b));
+    max-height:min(62dvh,calc(100dvh - var(--hud-top,64px) - var(--toolbar-h,74px) - 30px))}
+  #hint{display:none}
+  #tutorial{left:calc(8px + var(--safe-l));right:calc(8px + var(--safe-r));width:auto;
+    bottom:calc(var(--toolbar-h,74px) + 14px + var(--safe-b))}
+  body.panel-open #tutorial{bottom:auto;top:calc(var(--hud-top,64px) + 8px + var(--safe-t))}
+  #building-card,#spot-card{bottom:calc(var(--toolbar-h,74px) + 14px + var(--safe-b))}
+  #place-bar{bottom:calc(var(--toolbar-h,74px) + 14px + var(--safe-b))}
+  #move-pad{right:calc(64px + var(--safe-r));bottom:calc(var(--toolbar-h,74px) + 14px + var(--safe-b))}
+}
+@media (max-width:380px){
+  .top-left,.top-right{padding:5px 6px;gap:6px}
+  .top-stats{gap:7px}.tstat .v{font-size:13.5px}
+  #hud-city{font-size:14.5px}
+  .faith-num{font-size:12.5px}
+  #toolbar .tool{font-size:11.5px}
+}
+/* จอสูงมากแบบ 1080x2400: ปุ่มใหญ่ตามภาพ ไม่ใช่แถบซ้ายยาว */
+@media (min-width:761px) and (min-height:1500px){
+  #topbar{top:calc(14px + var(--safe-t));left:calc(14px + var(--safe-l));right:calc(14px + var(--safe-r));gap:14px}
+  .top-left,.top-right,.top-center{min-height:72px;padding:9px 20px;border-radius:16px}
+  .tstat .v{font-size:24px}.stat-ic{width:30px;height:30px}
+  #hud-city{font-size:26px}#hud-day{font-size:17px}#hud-city-next{font-size:15px}
+  .faith-num{font-size:23px}.segmented .dbtn{min-width:58px;min-height:58px}
+  #toolbar{width:min(980px,calc(100vw - 28px));gap:10px;padding:12px;bottom:calc(12px + var(--safe-b))}
+  #toolbar .tool{min-height:104px;font-size:20px;border-radius:16px}
+  .tool-ic{width:62px;height:52px;border-radius:15px}.tool-ic svg{width:43px;height:43px}
+  #prayers{width:330px;right:calc(16px + var(--safe-r))}
+  .goal-art{height:96px}.goal-art svg{width:86px;height:86px}
+  .goal-text{font-size:22px}#goal-go{min-height:62px;font-size:23px}
+  .view-btn{width:68px;height:68px}.view-btn svg{width:36px;height:36px}
+  #view-controls{bottom:calc(var(--toolbar-h,128px) + 26px + var(--safe-b))}
+}
+
+
+/* แก้เลย์เอาต์แถบบนทับกฎเก่า: สามกลุ่มแถวเดียวจริงทุกขนาดจอ */
+#topbar{grid-template-areas:"left center right";align-items:stretch}
+.top-left{grid-area:left;max-width:none;flex-wrap:nowrap}
+.top-center{grid-area:center;min-width:0;max-width:none;margin:0;flex-direction:row;justify-content:flex-start}
+.top-right{grid-area:right;margin:0;flex-wrap:nowrap}
+.top-center .meter{display:block;width:100%}
+.faith-box .meter{display:block}
+@media (max-width:760px){
+  #topbar{grid-template-columns:112px minmax(0,1fr) 164px}
+  .top-left{padding:5px 7px}
+  .top-stats{gap:7px}
+  .tstat{gap:3px}.stat-ic{width:17px;height:17px}.tstat .v{font-size:13px}
+  .top-center{padding:4px 6px;gap:4px}
+  .era-temple{display:none}
+  #hud-city{font-size:14px}#hud-day{font-size:10.5px}
+  .top-right{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:5px;padding:4px 6px}
+  .faith-box{grid-column:1;grid-row:1;padding:0}
+  .faith-box .meter{display:none}
+  .faith-num small{display:none}
+  .top-right .treasury{grid-column:1;grid-row:2}
+  .segmented{grid-column:2/4;grid-row:1/3;display:flex;align-items:center;gap:4px}
+  .faith-num{font-size:13px}
+  .top-right .tstat .v{font-size:13px}
+}
+@media (max-width:380px){
+  #topbar{grid-template-columns:106px minmax(0,1fr) 158px}
+  .top-stats{gap:5px}
+}
+
+
+/* เก็บรายละเอียดภาพหลังเทียบต้นแบบ */
+.faith-num{white-space:nowrap}
+.goal-rewards>span{flex-wrap:nowrap;white-space:nowrap}
+#btn-speed .speed-num{display:block}
+#hint{background:linear-gradient(180deg,rgba(74,47,26,.90),rgba(38,22,10,.93));border:1.5px solid var(--gold-line);color:var(--cream)}
+@media (max-width:760px){
+  #topbar{grid-template-columns:134px minmax(0,1fr) 156px}
+  .top-stats{gap:6px}
+  .tstat .v{font-size:12.5px}
+  .era-line{flex-direction:column;align-items:flex-start;gap:0;line-height:1.05}
+  #hud-city{font-size:13.5px}
+  #hud-day{font-size:10px}
+  #hud-city-next{font-size:10px;text-align:left}
+  .top-right{grid-template-columns:minmax(0,1fr) 44px 44px;padding:4px 5px;gap:4px}
+  .goal-rewards small{font-size:10px}
+  .goal-rewards b{font-size:12.5px}
+  #toast{left:calc(8px + var(--safe-l));transform:none;max-width:calc(100vw - 216px);text-align:left}
+}
+@media (max-width:380px){#topbar{grid-template-columns:128px minmax(0,1fr) 150px}}
+@media (max-width:760px){#toast.show{transform:none}}
+
+
+svg.stat-ic{width:23px;height:23px;flex:none}
+@media (max-width:760px){
+  svg.stat-ic{width:17px;height:17px}
+  .goal-art{height:62px}.goal-art svg{width:62px;height:54px}
+  #toast{animation:none;left:calc(8px + var(--safe-l));right:auto;transform:none;max-width:calc(100vw - 216px)}
+}
+@media (min-width:761px) and (min-height:1500px){svg.stat-ic{width:30px;height:30px}}
+
+
+#menu-close{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--gold-line);
+  background:rgba(20,10,3,.55);color:#ffe9a8;font-size:21px;font-weight:900}
+@media (max-width:760px){
+  .card-grid{grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+  .build-card{padding:10px}
+  .build-card h3{font-size:15px}
+  .build-card p{font-size:12px;line-height:1.45}
+}
+
+
+/* การ์ดแตะเมืองต้องไม่ทับเมนู/แผง */
+body.panel-open #building-card,body.panel-open #spot-card,
+body.menu-open #building-card,body.menu-open #spot-card{display:none!important}
+.faith-num small{display:inline}
+
+
+body.panel-open #prayers,body.building-open #prayers,body.spot-open #prayers{
+  opacity:1;visibility:visible;transform:none;pointer-events:auto}
+body.panel-open #hint,body.menu-open #hint{display:none!important}
+@media (max-width:760px){body.panel-open #prayers{opacity:0;visibility:hidden;pointer-events:none}}
+
+
+@media (max-width:760px){
+  .goal-art{height:48px}.goal-art svg{width:54px;height:46px}
+  .goal-head{min-height:40px}
+  .goal-card .next-step{min-height:44px;padding:6px 8px}
+}
+
+
+.goal-head{position:relative;z-index:1}
+.goal-card .goal-kicker{display:inline-block;margin-right:46px}
+@media (max-width:760px){.goal-card .goal-kicker{font-size:11px;padding:3px 7px}}
+@media (max-width:760px){.faith-num small{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -1313,6 +1651,13 @@ body.building-open #prayers{opacity:0;visibility:hidden;pointer-events:none}
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5h3l1.8-2.8h6.4L17 8.5h3v11H4Z"/><circle cx="12" cy="13.6" r="3.6"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M8.5 16.5v-5M12.5 16.5V8M16.5 16.5v-7.5" stroke-width="2.8"/></symbol>
 <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12.5V5.8a1.7 1.7 0 0 1 3.4 0v5V4.6a1.7 1.7 0 0 1 3.4 0v6.2V5.4a1.7 1.7 0 0 1 3.4 0v7.4c0 4.6-2.8 7.7-6.8 7.7-3 0-4.7-1.2-6.4-4.2L3 13.4c-.6-1.1.2-2.4 1.4-2.4.7 0 1.2.4 1.6 1L8 14.5Z"/></symbol>
+<symbol id="i-house-art" viewBox="0 0 96 72"><path d="M48 4 92 34H76l-8-6v10H28V28l-8 6H4Z" fill="#b5462e" stroke="#5b2417" stroke-width="3" stroke-linejoin="round"/><path d="M48 10 78 32H18Z" fill="#d96a3d"/><path d="M30 38h36v24H30Z" fill="#f3d9ae" stroke="#7a4a24" stroke-width="3"/><path d="M42 62V46h12v16" fill="#7a3b22"/><rect x="34" y="44" width="7" height="8" fill="#5b3a24"/><rect x="55" y="44" width="7" height="8" fill="#5b3a24"/><path d="M24 62h48l6 6H18Z" fill="#8a5a2b"/><path d="M48 4v8" stroke="#f0c46a" stroke-width="4" stroke-linecap="round"/></symbol><symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 20.5c-3.8-2.2-5.7-5.2-5.4-9.2 2.3.4 4.1 1.6 5.4 3.5 1.3-1.9 3.1-3.1 5.4-3.5.3 4-1.6 7-5.4 9.2Z"/><path d="M12 14.8c-1.7-2.5-1.7-5.7 0-9.3 1.7 3.6 1.7 6.8 0 9.3ZM3.8 13.2c2.4-.2 4.5.7 6.2 2.7-2.4.9-4.7.4-6.7-1.3.1-.5.3-1 .5-1.4ZM20.2 13.2c.2.4.4.9.5 1.4-2 1.7-4.3 2.2-6.7 1.3 1.7-2 3.8-2.9 6.2-2.7Z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m8.5 4.5-5 2v13l5-2 7 2 5-2v-13l-5 2-7-2Z"/><path d="M8.5 4.5v13M15.5 6.5v13"/><path d="M12 15.5s-2.6-2.2-2.6-4.2a2.6 2.6 0 0 1 5.2 0c0 2-2.6 4.2-2.6 4.2Z"/><circle cx="12" cy="11.2" r=".9"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 4.8 7.2 4.3 4 5v13.5c3.2-.7 6-.2 8 1.5 2-1.7 4.8-2.2 8-1.5V5c-3.2-.7-6-.2-8 1.5Z"/><path d="M12 6.5V20"/><path d="m12 9 .8 1.7 1.8.2-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.2Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M8.5 6h11M8.5 12h11M8.5 18h11" stroke-width="2.6"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="3.4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12S6 5.8 12 5.8 21.2 12 21.2 12 18 18.2 12 18.2 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-width="3"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke-width="3"/></symbol>
 <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="17" r="2.2"/></symbol>
 </defs>
 </svg>
@@ -1363,40 +1708,29 @@ body.building-open #prayers{opacity:0;visibility:hidden;pointer-events:none}
 
 <div id="ui">
   <header id="topbar">
-    <div class="top-left plate">
-      <div class="brand">
-        <div class="mark"><svg class="ic"><use href="#i-temple"/></svg></div>
-        <div class="brand-text"><h1 class="game-name brand-name" title="𝑴𝒂𝒊𝒔𝒐𝒏 𝑨𝒏𝒖𝒓𝒂𝒌 ୨ৎ — พระเจ้าดูแลเมืองไทย" aria-label="𝑴𝒂𝒊𝒔𝒐𝒏 𝑨𝒏𝒖𝒓𝒂𝒌 ୨ৎ">Maison Anurak <svg class="ic name-ornament" aria-hidden="true"><use href="#i-sparkle"/></svg></h1><small>พระเจ้าดูแลเมืองไทย</small></div>
-      </div>
+    <div class="top-left plate" aria-label="ประชากร ความสุข และเวลา">
       <div class="top-stats">
-        <div class="tstat"><small><svg class="ic"><use href="#i-users"/></svg>ประชากร</small><div class="v" id="hud-pop">59</div></div>
-        <div class="tstat"><small><svg class="ic"><use href="#i-smile"/></svg>ความสุข</small><div class="v" id="hud-happy">–</div></div>
-        <div class="tstat"><small><svg class="ic" id="hud-weather-icon"><use href="#i-sun"/></svg><span id="hud-weather">แดดดี</span></small>
-          <div class="v"><span id="hud-clock">06:30</span></div></div>
-      </div>
-      <div class="res-row" title="ทรัพยากรเมือง ใช้ก่อสร้างจริง">
-        <span class="res-chip" title="อาหาร"><svg class="ic"><use href="#i-wheat"/></svg><span class="res-label">อาหาร</span><b id="hud-food">–</b></span>
-        <span class="res-chip" title="ไม้"><svg class="ic"><use href="#i-wood"/></svg><span class="res-label">ไม้</span><b id="hud-wood">–</b></span>
-        <span class="res-chip" title="หิน"><svg class="ic"><use href="#i-stone"/></svg><span class="res-label">หิน</span><b id="hud-stone">–</b></span>
-        <span class="res-chip" title="แรงงาน"><svg class="ic"><use href="#i-users"/></svg><span class="res-label">แรงงาน</span><b id="hud-workers">–</b></span>
-        <span class="res-chip" title="บ้านว่าง"><svg class="ic"><use href="#i-home"/></svg><span class="res-label">บ้านว่าง</span><b id="hud-housing">–</b></span>
+        <div class="tstat" title="ประชากร"><svg class="ic stat-ic people"><use href="#i-users"/></svg><span class="v" id="hud-pop">59</span></div>
+        <div class="tstat" title="ความสุข"><svg class="ic stat-ic happy"><use href="#i-smile"/></svg><span class="v" id="hud-happy">–</span></div>
+        <div class="tstat" title="เวลาในเกม"><svg class="ic stat-ic clock"><use href="#i-clock"/></svg><span class="v" id="hud-clock">06:30</span><span class="weather-dot" id="hud-weather" hidden>แดดดี</span><svg class="ic" id="hud-weather-icon" hidden><use href="#i-sun"/></svg></div>
       </div>
     </div>
-    <button class="top-center plate" id="city-chip" title="ระดับเมือง กดดูบันทึกเหตุการณ์">
-      <div class="era"><span id="hud-city">หมู่บ้าน</span><small id="hud-city-next">ยุคถัดไป</small></div>
-      <div class="meter city"><i id="city-bar" style="width:10%"></i></div>
+    <button class="top-center plate" id="city-chip" title="ยุคของเมือง กดดูเหตุการณ์">
+      <span class="era-pin"><svg class="ic"><use href="#i-pin"/></svg></span>
+      <span class="era-main"><span class="era-line"><span id="hud-city">หมู่บ้าน</span><small id="hud-day">วันที่ 1</small></span>
+      <span class="meter city"><i id="city-bar" style="width:10%"></i></span>
+      <small id="hud-city-next">→ ยุคถัดไป</small></span>
+      <span class="era-temple"><svg class="ic"><use href="#i-temple"/></svg></span>
     </button>
-    <div class="top-right plate">
+    <div class="top-right plate" aria-label="ศรัทธา คลังเมือง และเวลา">
       <div class="faith-box" title="พลังศรัทธา สะสมจากชาวเมืองที่มีความสุข">
-        <small><svg class="ic"><use href="#i-sparkle"/></svg>ศรัทธา <span id="hud-faith">50</span>/200</small>
-        <div class="meter"><i id="faith-bar" style="width:25%"></i></div>
+        <svg class="ic stat-ic faith"><use href="#i-lotus"/></svg><span class="faith-num"><span id="hud-faith">50</span><small>/200</small></span>
+        <span class="meter"><i id="faith-bar" style="width:25%"></i></span>
       </div>
-      <div class="tstat"><small><svg class="ic"><use href="#i-coin"/></svg>คลังเมือง</small><div class="v" id="hud-treasury">600</div></div>
+      <div class="tstat treasury" title="คลังเมือง"><svg class="ic stat-ic coin"><use href="#i-coin"/></svg><span class="v" id="hud-treasury">600</span></div>
       <div class="segmented" role="group" aria-label="เวลา">
-        <button class="dbtn" id="btn-pause" aria-label="หยุดหรือเล่นเวลา"><svg class="ic" id="pause-icon"><use href="#i-pause"/></svg><span id="pause-label">พัก</span></button>
-        <button class="dbtn speed-btn" data-speed="1"><span class="speed-num">1x</span><span>ปกติ</span></button>
-        <button class="dbtn speed-btn" data-speed="2"><span class="speed-num">2x</span><span>เร็ว</span></button>
-        <button class="dbtn speed-btn" data-speed="4"><span class="speed-num">4x</span><span>เร็วมาก</span></button>
+        <button class="dbtn" id="btn-pause" aria-label="หยุดหรือเล่นเวลา" title="หยุดหรือเล่นเวลา"><svg class="ic" id="pause-icon"><use href="#i-pause"/></svg><span id="pause-label" hidden>พัก</span></button>
+        <button class="dbtn speed-btn" id="btn-speed" data-speed="1" aria-label="เปลี่ยนความเร็วเกม" title="แตะเพื่อเปลี่ยนความเร็ว 1x 2x 4x"><span class="speed-num">1x</span></button>
       </div>
     </div>
   </header>
@@ -1427,20 +1761,42 @@ body.building-open #prayers{opacity:0;visibility:hidden;pointer-events:none}
     <button id="spot-action">ทำต่อ</button>
   </section>
 
-  <nav id="toolbar" class="plate" aria-label="แถบเครื่องมือ">
-    <button class="tool" data-panel="power" title="พลังพระเจ้า (P)" aria-label="พลังพระเจ้า"><svg class="ic"><use href="#i-sparkle"/></svg><span>พลัง</span></button>
-    <button class="tool" data-panel="build" title="ก่อสร้าง (B)" aria-label="ก่อสร้าง"><svg class="ic"><use href="#i-hammer"/></svg><span>ก่อสร้าง</span></button>
-    <button class="tool" data-panel="list"><svg class="ic"><use href="#i-users"/></svg><span>ชาวเมือง</span><span class="badge" id="prayer-badge" hidden>0</span></button>
-    <button class="tool tool-more" data-panel="shops"><svg class="ic"><use href="#i-shop"/></svg><span>ร้านค้า</span></button>
-    <button class="tool" data-panel="log"><svg class="ic"><use href="#i-log"/></svg><span>เหตุการณ์</span></button>
-    <button class="tool tool-more" data-panel="system"><svg class="ic"><use href="#i-sliders"/></svg><span>ระบบ</span></button>
-    <div class="tool-sep"></div>
-    <button class="tool" id="btn-more-tools" aria-expanded="false"><svg class="ic"><use href="#i-sliders"/></svg><span>เพิ่มเติม</span></button>
-    <button class="tool" id="btn-city"><svg class="ic"><use href="#i-city"/></svg><span>ดูเมือง</span></button>
-    <button class="tool tool-more" id="btn-follow"><svg class="ic"><use href="#i-target"/></svg><span>ติดตาม</span></button>
-    <button class="tool tool-more" id="btn-zoom-in"><svg class="ic"><use href="#i-zoom-in"/></svg><span>ซูม+</span></button>
-    <button class="tool tool-more" id="btn-zoom-out"><svg class="ic"><use href="#i-zoom-out"/></svg><span>ซูม−</span></button>
+  <nav id="toolbar" class="plate" aria-label="เมนูหลัก">
+    <button class="tool" data-panel="power" title="พลังพระเจ้า (P)" aria-label="พลังพระเจ้า"><span class="tool-ic ic-power"><svg class="ic"><use href="#i-lotus"/></svg></span><span class="tool-label">พลัง</span></button>
+    <button class="tool" data-panel="build" title="ก่อสร้าง (B)" aria-label="ก่อสร้าง"><span class="tool-ic ic-build"><svg class="ic"><use href="#i-hammer"/></svg></span><span class="tool-label">ก่อสร้าง</span></button>
+    <button class="tool" data-panel="list" aria-label="ชาวเมือง"><span class="tool-ic ic-people"><svg class="ic"><use href="#i-users"/></svg></span><span class="tool-label">ชาวเมือง</span><span class="badge" id="prayer-badge" hidden>0</span></button>
+    <button class="tool" data-panel="region" aria-label="ภูมิภาค"><span class="tool-ic ic-region"><svg class="ic"><use href="#i-map"/></svg></span><span class="tool-label">ภูมิภาค</span></button>
+    <button class="tool" data-panel="story" aria-label="เรื่องราว"><span class="tool-ic ic-story"><svg class="ic"><use href="#i-book"/></svg></span><span class="tool-label">เรื่องราว</span></button>
+    <button class="tool" id="btn-more-tools" aria-expanded="false" aria-controls="menu-panel" aria-label="เมนู"><span class="tool-ic ic-menu"><svg class="ic"><use href="#i-menu"/></svg></span><span class="tool-label">เมนู</span></button>
   </nav>
+
+  <section id="menu-panel" class="plate" aria-label="เมนูเพิ่มเติม" hidden>
+    <div class="menu-head"><h2>เมนู</h2><button class="icon-btn" id="menu-close" aria-label="ปิดเมนู"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="menu-resources" title="ทรัพยากรเมือง ใช้ก่อสร้างจริง">
+      <span class="res-chip" title="อาหาร"><svg class="ic"><use href="#i-wheat"/></svg>อาหาร <b id="hud-food">–</b></span>
+      <span class="res-chip" title="ไม้"><svg class="ic"><use href="#i-wood"/></svg>ไม้ <b id="hud-wood">–</b></span>
+      <span class="res-chip" title="หิน"><svg class="ic"><use href="#i-stone"/></svg>หิน <b id="hud-stone">–</b></span>
+      <span class="res-chip" title="แรงงาน"><svg class="ic"><use href="#i-users"/></svg>แรงงาน <b id="hud-workers">–</b></span>
+      <span class="res-chip" title="บ้านว่าง"><svg class="ic"><use href="#i-home"/></svg>บ้านว่าง <b id="hud-housing">–</b></span>
+    </div>
+    <div class="menu-grid" id="menu-grid">
+      <button class="tool menu-tool" data-panel="shops"><span class="tool-ic"><svg class="ic"><use href="#i-shop"/></svg></span><span class="tool-label">ร้านค้า</span></button>
+      <button class="tool menu-tool" data-panel="log"><span class="tool-ic"><svg class="ic"><use href="#i-log"/></svg></span><span class="tool-label">เหตุการณ์</span></button>
+      <button class="tool menu-tool" data-panel="quests"><span class="tool-ic"><svg class="ic"><use href="#i-flag"/></svg></span><span class="tool-label">เส้นทาง</span></button>
+      <button class="tool menu-tool" data-panel="manage"><span class="tool-ic"><svg class="ic"><use href="#i-coin"/></svg></span><span class="tool-label">บริหาร</span></button>
+      <button class="tool menu-tool" data-panel="stats"><span class="tool-ic"><svg class="ic"><use href="#i-chart"/></svg></span><span class="tool-label">สถิติ</span></button>
+      <button class="tool menu-tool" data-panel="system"><span class="tool-ic"><svg class="ic"><use href="#i-sliders"/></svg></span><span class="tool-label">ระบบ</span></button>
+      <button class="tool menu-tool" id="btn-city"><span class="tool-ic"><svg class="ic"><use href="#i-city"/></svg></span><span class="tool-label">ดูเมือง</span></button>
+      <button class="tool menu-tool" id="btn-follow"><span class="tool-ic"><svg class="ic"><use href="#i-target"/></svg></span><span class="tool-label">ติดตาม</span></button>
+    </div>
+  </section>
+
+  <div id="view-controls" aria-label="มุมมองเมือง">
+    <button class="view-btn" id="btn-zoom-in" aria-label="ซูมเข้า" title="ซูมเข้า"><svg class="ic"><use href="#i-plus"/></svg></button>
+    <button class="view-btn" id="btn-zoom-out" aria-label="ซูมออก" title="ซูมออก"><svg class="ic"><use href="#i-minus"/></svg></button>
+    <button class="view-btn" id="btn-hide-ui" aria-label="ซ่อน UI" title="ซ่อน UI"><svg class="ic"><use href="#i-eye"/></svg></button>
+  </div>
+  <button id="btn-show-ui" aria-label="เปิด UI กลับ" title="เปิด UI กลับ" hidden><svg class="ic"><use href="#i-eye"/></svg></button>
 
   <section class="side-panel" id="power-panel" aria-label="พลังพระเจ้า">
     <div class="side-head"><h2>พลังพระเจ้า</h2>
@@ -1646,8 +2002,15 @@ $("#place-find").addEventListener("click", () => send("find-build-spot"));
 
 /* ---------- แถบเครื่องมือ / แผงข้าง ---------- */
 let openPanel = null;
+function closeMenu() {
+  document.body.classList.remove("menu-open");
+  const mp = $("#menu-panel"); if (mp) { mp.hidden = true; mp.classList.remove("open"); }
+  const mb = $("#btn-more-tools");
+  if (mb) { mb.classList.remove("active"); mb.setAttribute("aria-expanded", "false"); }
+}
 function closePanels() {
   openPanel = null;
+  closeMenu();
   $("#power-panel").classList.remove("open");
   $("#build-panel").classList.remove("open");
   sheet.classList.remove("open");
@@ -1657,20 +2020,10 @@ function closePanels() {
 }
 function togglePanel(name) {
   if (openPanel === name) { closePanels(); return; }
-  if (window.innerWidth <= 760) {
-    const tb = $("#toolbar");
-    if (tb.classList.contains("expanded")) {
-      tb.classList.remove("expanded");
-      $("#btn-more-tools").setAttribute("aria-expanded", "false");
-      $("#btn-more-tools").querySelector("span").textContent = "เพิ่มเติม";
-    }
-  }
   closePanels();
   openPanel = name;
-  $$(`.tool[data-panel="${name}"]`).forEach(t => {
-    t.classList.add("active");
-    t.scrollIntoView({block:"nearest", inline:"nearest", behavior: reducedMotion.matches ? "auto" : "smooth"});
-  });
+  $$(`.tool[data-panel="${name}"]`).forEach(t => t.classList.add("active"));
+  if (!document.querySelector(`#toolbar .tool[data-panel="${name}"]`)) $("#btn-more-tools")?.classList.add("active");
   if (name === "power") $("#power-panel").classList.add("open");
   else if (name === "build") $("#build-panel").classList.add("open");
   else openSheet(name);
@@ -1741,6 +2094,7 @@ function openSheet(tab) {
   $$(".tab").forEach(t => { t.classList.toggle("active", t.dataset.tab === tab);
     t.setAttribute("aria-selected", t.dataset.tab === tab ? "true" : "false"); });
   $$(".tool[data-panel]").forEach(t => t.classList.toggle("active", t.dataset.panel === tab));
+  $("#btn-more-tools")?.classList.toggle("active", !document.querySelector(`#toolbar .tool[data-panel="${tab}"]`));
   renderSheet(true);
   updateHudMetrics();
 }
@@ -2006,13 +2360,33 @@ function renderPrayers(st) {
       ตอบเลย<small>ใช้ศรัทธา ${p.cost}</small></button></div>`), regionCard, funAction,
     (!st.decision && st.storyEvent?`<div class="prayer-card"><span class="portrait" style="--p:${st.storyEvent.sprite}"></span><div class="ptext"><b>เรื่องของชาวเมือง</b><span>${esc(st.storyEvent.title)}</span><div class="choice-btns"><button data-story="a">${esc(st.storyEvent.a)}</button><button data-story="b">${esc(st.storyEvent.b)}</button></div></div></div>`:"")].filter(Boolean);
   const qOff = actionCards.length ? (window.__tlQueueOff||0) % actionCards.length : 0;
-  const queueChip = actionCards.length > 1 ? `<button class="queue-chip" data-queue-next="1">อีก ${actionCards.length-1} เรื่อง · แตะดูถัดไป</button>` : "";
-  $("#prayers").innerHTML = `<div class="goal-card plate" data-goal-open="1" role="button" tabindex="0" aria-label="แตะเพื่อทำเป้าต่อ" title="แตะเพื่อไปทำต่อ"><b>${icon("flag")}เป้า: ${esc(fun.goal?.text || st.city.goal)}</b><span>ทำแล้ว ${fun.goal?.progress||0}/${fun.goal?.target||1} · แตะการ์ดนี้เพื่อทำต่อ · รางวัล +${fun.goal?.rewardFaith||0} ศรัทธา +${fun.goal?.rewardMoney||0} บาท</span>${fun.resonance?`<span class="path-line next-step" data-next-panel="${esc(fun.resonance.nextPanel||"quests")}">ทำต่อ: ${esc(fun.resonance.nextStep||"")}</span>`:""}</div>`
-    + (actionCards[qOff]||"")
-    + queueChip;
+  const urgent = !!st.disaster;
+  const showAction = actionCards.length && window.__tlActionOpen;
+  const queueChip = actionCards.length ? `<button class="queue-chip" data-action-toggle="1" aria-expanded="${showAction?"true":"false"}">${showAction?"ย่อเรื่องที่รอ":urgent ? `มีภัยกำลังเกิด · แตะดู ${actionCards.length} เรื่อง` : `มีเรื่องรอ ${actionCards.length} เรื่อง · แตะดู`}</button>` : "";
+  const nextChip = actionCards.length > 1 && showAction ? `<button class="queue-chip" data-queue-next="1">เรื่องถัดไป · อีก ${actionCards.length-1} เรื่อง</button>` : "";
+  const goalText = fun.goal?.text || st.city.goal;
+  const goalArt = /เรือน|บ้าน|กระท่อม|คอนโด|อาคาร|สิ่งก่อสร้าง|ก่อสร้าง/.test(goalText) ? "house-art" : /วัด|เจดีย์|ศาล|ปรางค์/.test(goalText) ? "temple" : /ตลาด|ร้าน|แผง/.test(goalText) ? "shop" : /สำรวจ|สมบัติ|จุด/.test(goalText) ? "pin" : /พลัง|พร/.test(goalText) ? "lotus" : "flag";
+  const goalHtml = window.__tlGoalMinimized
+    ? `<button id="goal-chip" class="goal-chip plate" aria-label="ขยายการ์ดเป้าหมายต่อไป">${icon("flag")}<span>เป้าหมายต่อไป</span></button>`
+    : `<article class="goal-card plate" aria-label="เป้าหมายต่อไป">
+        <div class="goal-head"><span class="goal-kicker">★ เป้าหมายต่อไป</span>
+          <button id="goal-minimize" aria-label="ย่อการ์ดเป้าหมาย" title="ย่อการ์ด">−</button></div>
+        <div class="goal-art" aria-hidden="true">${icon(goalArt)}<span class="goal-art-glow"></span></div>
+        <b class="goal-text">${esc(goalText)}</b>
+        <div class="goal-progress">ทำแล้ว ${fun.goal?.progress||0}/${fun.goal?.target||1}</div>
+        <div class="goal-rewards"><span>${icon("lotus")}<small>ศรัทธา</small><b>+${fun.goal?.rewardFaith||0}</b></span>
+          <span>${icon("coin")}<small>บาท</small><b>+${fun.goal?.rewardMoney||0}</b></span></div>
+        <button id="goal-go" data-goal-open="1">ไปทำเลย <span aria-hidden="true">›</span></button>
+        ${fun.resonance?.nextStep?`<button class="next-step" data-next-panel="${esc(fun.resonance.nextPanel||"quests")}">ทำต่อ: ${esc(fun.resonance.nextStep)}</button>`:""}
+      </article>`;
+  $("#prayers").innerHTML = goalHtml + queueChip + (showAction ? (actionCards[qOff]||"") + nextChip : "");
 }
-$("#prayers").addEventListener("click", (e) => { if (e.target.closest("[data-queue-next]")) { window.__tlQueueOff=(window.__tlQueueOff||0)+1; lastPrayerKey=""; renderPrayers(window.__tlState); return; }
-  const ns=e.target.closest("[data-next-panel]"); if (ns && e.target===ns) { togglePanel(ns.dataset.nextPanel||"quests"); return; }
+$("#prayers").addEventListener("click", (e) => {
+  if (e.target.closest("#goal-minimize")) { window.__tlGoalMinimized=true; lastPrayerKey=""; renderPrayers(window.__tlState); return; }
+  if (e.target.closest("#goal-chip")) { window.__tlGoalMinimized=false; lastPrayerKey=""; renderPrayers(window.__tlState); return; }
+  if (e.target.closest("[data-action-toggle]")) { window.__tlActionOpen=!window.__tlActionOpen; lastPrayerKey=""; renderPrayers(window.__tlState); return; }
+  if (e.target.closest("[data-queue-next]")) { window.__tlQueueOff=(window.__tlQueueOff||0)+1; lastPrayerKey=""; renderPrayers(window.__tlState); return; }
+  const ns=e.target.closest("[data-next-panel]"); if (ns) { togglePanel(ns.dataset.nextPanel||"quests"); return; }
   if (e.target.closest("[data-goal-open]")) {
     const kind=window.__tlState?.fun?.goal?.kind||"";
     const poi=window.__tlState?.fun?.poiHint;
@@ -2023,7 +2397,7 @@ $("#prayers").addEventListener("click", (e) => { if (e.target.closest("[data-que
     else if (kind==="prayer") togglePanel("list");
     else togglePanel("quests");
   } });
-$("#prayers").addEventListener("keydown", (e) => { if ((e.key==="Enter"||e.key===" ") && e.target.closest?.("[data-goal-open]")) { e.preventDefault(); togglePanel("quests"); } });
+$("#prayers").addEventListener("keydown", (e) => { if ((e.key==="Enter"||e.key===" ") && e.target.id==="goal-go") { e.preventDefault(); e.target.click(); } });
 tapDelegate($("#prayers"), "button", (b) => {
   if (b.dataset.festivalTap) {
     const FG = window.__tlState?.festivalGame || {};
@@ -2144,10 +2518,19 @@ $("#spot-action").addEventListener("click", (e) => {
 $("#building-people-btn").addEventListener("click", () => togglePanel("list"));
 $("#building-power-btn").addEventListener("click", () => togglePanel("power"));
 $("#btn-more-tools").addEventListener("click", () => {
-  const tb = $("#toolbar");
-  const open = tb.classList.toggle("expanded");
-  $("#btn-more-tools").setAttribute("aria-expanded", open ? "true" : "false");
-  $("#btn-more-tools").querySelector("span").textContent = open ? "ย่อเมนู" : "เพิ่มเติม";
+  const mp = $("#menu-panel");
+  const open = mp.hidden;
+  if (open) { closePanels(); mp.hidden = false; mp.classList.add("open"); document.body.classList.add("menu-open");
+    $("#btn-more-tools").classList.add("active"); $("#btn-more-tools").setAttribute("aria-expanded", "true"); }
+  else closeMenu();
+  updateHudMetrics();
+});
+$("#menu-close").addEventListener("click", closeMenu);
+$("#btn-hide-ui").addEventListener("click", () => {
+  closePanels(); document.body.classList.add("ui-hidden"); $("#btn-show-ui").hidden = false;
+});
+$("#btn-show-ui").addEventListener("click", () => {
+  document.body.classList.remove("ui-hidden"); $("#btn-show-ui").hidden = true; updateHudMetrics();
 });
 window.__tlRender = (json) => {
   let st;
@@ -2171,17 +2554,20 @@ window.__tlRender = (json) => {
   setHudNum("hud-faith", st.faith);
   $("#faith-bar").style.width = Math.min(100, st.faith / st.faithMax * 100) + "%";
   $("#hud-city").textContent = st.city.name;
-  $("#hud-city-next").textContent = "วันที่ " + st.day + " · " + st.city.score + " คะแนน · " +
-    (st.city.level >= 7 ? "ยุคสูงสุดแล้ว" : "→ " + st.city.next);
+  $("#hud-day").textContent = "วันที่ " + st.day;
+  $("#hud-city-next").textContent = st.city.level >= 7 ? "ยุคสูงสุดแล้ว" : "ไป" + st.city.next;
   $("#city-bar").style.width = st.city.progress + "%";
-  $("#city-chip").title = st.city.goal + "\n" + [st.dateTh, st.season].filter(Boolean).join(" · ");
+  $("#city-chip").title = st.city.goal + "\nคะแนนเมือง " + st.city.score + " · " + [st.dateTh, st.season, st.weatherTh].filter(Boolean).join(" · ");
 
   const pauseBtn = $("#btn-pause");
   pauseBtn.classList.toggle("active", st.paused);
   pauseBtn.setAttribute("aria-pressed", st.paused ? "true" : "false");
   pauseBtn.querySelector("use").setAttribute("href", st.paused ? "#i-play" : "#i-pause");
-  pauseBtn.querySelector("span").textContent = st.paused ? "เล่น" : "พัก";
-  $$(".speed-btn").forEach(b => b.classList.toggle("active", !st.paused && Number(b.dataset.speed) === st.speed));
+  pauseBtn.querySelector("#pause-label").textContent = st.paused ? "เล่น" : "พัก";
+  pauseBtn.title = st.paused ? "เล่นต่อ" : "หยุดเวลา";
+  const speedBtn = $("#btn-speed");
+  if (speedBtn) { speedBtn.dataset.speed = st.speed; speedBtn.querySelector(".speed-num").textContent = st.speed + "x";
+    speedBtn.classList.toggle("active", !st.paused); speedBtn.title = "ความเร็วตอนนี้ " + st.speed + "x แตะเพื่อเปลี่ยน"; }
   $("#btn-city").disabled = false;
   const followBtn = $("#btn-follow");
   followBtn.disabled = st.selected === null || st.selected === undefined;
@@ -2255,9 +2641,12 @@ window.__tlRender = (json) => {
 
 /* ---------- ปุ่มควบคุม ---------- */
 $("#btn-pause").addEventListener("click", () => send("pause"));
-$$(".speed-btn").forEach(b => b.addEventListener("click", () => send("speed:" + b.dataset.speed)));
-$("#btn-city").addEventListener("click", () => send("city"));
-$("#btn-follow").addEventListener("click", () => send("follow"));
+$("#btn-speed").addEventListener("click", () => {
+  const cur = Number(window.__tlState?.speed || 1);
+  send("speed:" + (cur === 1 ? 2 : cur === 2 ? 4 : 1));
+});
+$("#btn-city").addEventListener("click", () => { closeMenu(); send("city"); });
+$("#btn-follow").addEventListener("click", () => { closeMenu(); send("follow"); });
 $("#btn-zoom-in").addEventListener("click", () => send("zoom-in"));
 $("#btn-zoom-out").addEventListener("click", () => send("zoom-out"));
 const modal = $("#modal");
@@ -2276,6 +2665,7 @@ document.addEventListener("keydown", (e) => {
   }
   if (e.key === "Escape") {
     if (modal.classList.contains("open")) modal.classList.remove("open");
+    else if (document.body.classList.contains("ui-hidden")) $("#btn-show-ui").click();
     else if (window.__tlState?.buildMode || pendingPlace) { closePanels(); cancelPlacing(); }
     else closePanels();
   }
@@ -2286,7 +2676,7 @@ document.addEventListener("contextmenu", (e) => e.preventDefault());
 let tapStart = null;
 document.addEventListener("pointerdown", (e) => {
   if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) { tapStart = null; return; }
-  if (e.target.closest("button,input,select,textarea,a,#toolbar,#topbar,.sheet,.side-panel,#prayers,.goal-card,#building-card,#spot-card,#tutorial,#move-pad,#place-bar,#hint,#loading,#modal")) { tapStart = null; return; }
+  if (e.target.closest("button,input,select,textarea,a,#toolbar,#topbar,#menu-panel,#view-controls,#btn-show-ui,.sheet,.side-panel,#prayers,.goal-card,#building-card,#spot-card,#tutorial,#move-pad,#place-bar,#hint,#loading,#modal")) { tapStart = null; return; }
   tapStart = {x: e.clientX, y: e.clientY, t: Date.now(), id: e.pointerId};
 }, true);
 document.addEventListener("pointerup", (e) => {
@@ -2303,16 +2693,8 @@ document.addEventListener("pointercancel", () => { tapStart = null; }, true);
 /* ---------- รายงานความสูง UI ให้กล้องเกม ---------- */
 function updateHudMetrics() {
   const top = $("#topbar"), toolbar = $("#toolbar");
-  let bottom = 14, left = 0;
-  if (window.innerWidth <= 760) {
-    bottom = (toolbar?.offsetHeight || 70) + 14;
-  } else {
-    left = (toolbar?.offsetWidth || 76) + 18;
-    if (openPanel) {
-      const panel = document.querySelector(".side-panel.open, .sheet.open");
-      left += (panel?.offsetWidth || 356) + 12;
-    }
-  }
+  const bottom = (toolbar?.offsetHeight || 78) + 14;
+  const left = 0;
   window.__tlHudBottom = bottom;
   window.__tlHudLeft = left;
   window.__tlHudTop = (top?.offsetHeight || 70) + 16;
@@ -2335,32 +2717,25 @@ document.addEventListener("pointerup", (e) => {
 /* ===== ชุดระบบใหม่: สอนเล่น เสียง ถ่ายรูป แชร์เมือง โหมดเดิน/มือพระเจ้า ===== */
 const GAME_NAME = "𝑴𝒂𝒊𝒔𝒐𝒏 𝑨𝒏𝒖𝒓𝒂𝒌 ୨ৎ";
 document.title = GAME_NAME + " — พระเจ้าดูแลเมืองไทย";
-// แถบเครื่องมือเพิ่ม
+// ปุ่มรองทั้งหมดอยู่ในเมนู (ปุ่มหลัก 6 ปุ่มอยู่ใน HTML แล้ว)
 const toolbar = $("#toolbar");
-for (const [panel,label,ic] of [["quests","เส้นทาง","flag"],["region","ภูมิภาค","pin"],["story","เรื่องราว","chat"],["manage","บริหาร","coin"],["stats","สถิติ","chart"]]) {
-  const b=document.createElement("button"); b.className="tool"; b.dataset.panel=panel;
-  b.innerHTML=`${icon(ic)}<span>${label}</span>`; b.title=label; b.setAttribute("aria-label",label);
-  b.addEventListener("click",()=>togglePanel(panel));
-  toolbar.insertBefore(b, toolbar.querySelector(".tool-sep"));
-}
-toolbar.insertBefore($("#btn-more-tools"), toolbar.querySelector('[data-panel="story"]'));
+const menuGrid = $("#menu-grid");
 for (const [id,label,ic,fn] of [
-  ["btn-grab","มือพระเจ้า","hand",()=>send("grab-mode")],
-  ["btn-photo","ถ่ายรูป","camera",()=>togglePhotoMode()],
+  ["btn-grab","มือพระเจ้า","hand",()=>{closeMenu();send("grab-mode");}],
+  ["btn-photo","ถ่ายรูป","camera",()=>{closeMenu();togglePhotoMode();}],
   ["btn-sound","เสียง","music",()=>toggleSound()],
 ]) {
-  const b=document.createElement("button"); b.className="tool"; b.id=id;
-  b.innerHTML=`${icon(ic)}<span>${label}</span>`; b.title=label; b.setAttribute("aria-label",label);
-  b.addEventListener("click",fn); toolbar.appendChild(b);
+  const b=document.createElement("button"); b.className="tool menu-tool"; b.id=id;
+  b.innerHTML=`<span class="tool-ic">${icon(ic)}</span><span class="tool-label">${label}</span>`; b.title=label; b.setAttribute("aria-label",label);
+  b.addEventListener("click",fn); menuGrid.appendChild(b);
 }
-
 // บอกชัดว่าแถบเครื่องมือเลื่อนต่อได้ (ปุ่มท้ายถ่ายรูป/เสียง) ทุกขนาดจอ
 function updateToolbarScroll(){
   const horizontal = window.innerWidth <= 760;
   const pos = horizontal ? toolbar.scrollLeft : toolbar.scrollTop;
   const max = horizontal ? toolbar.scrollWidth - toolbar.clientWidth : toolbar.scrollHeight - toolbar.clientHeight;
   toolbar.dataset.scroll = max <= 4 ? "none" : pos <= 4 ? "down" : pos >= max - 4 ? "up" : "both";
-  toolbar.title = max > 4 ? "แถบเครื่องมือเลื่อนได้ มีปุ่มถ่ายรูปและเสียงอยู่ท้ายแถบ" : "แถบเครื่องมือ";
+  toolbar.title = "เมนูหลัก";
 }
 toolbar.addEventListener("scroll", updateToolbarScroll, {passive:true});
 window.addEventListener("resize", updateToolbarScroll);
@@ -3011,7 +3386,7 @@ function fadeMaster(target,dur=0.3){
 }
 function updateSoundButton(){
   const b=document.querySelector("#btn-sound");
-  if(b){b.querySelector("span").textContent=soundOn?"เสียงเปิด":"เสียงปิด";
+  if(b){b.querySelector(".tool-label").textContent=soundOn?"เสียงเปิด":"เสียงปิด";
     b.setAttribute("aria-pressed",soundOn?"true":"false");
     b.title=soundOn?"เสียงเปิดอยู่ กดเพื่อปิดเสียง":"เสียงปิดอยู่ กดเพื่อเปิดเสียง";
     b.classList.toggle("active",soundOn);}
